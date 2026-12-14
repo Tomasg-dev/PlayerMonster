@@ -34,7 +34,8 @@ internal static class Presencia
     /// <summary>Cada frame en el anfitrión mientras el monstruo está vivo.</summary>
     public static void Tick(Enemy enemigo, TipoMonstruo tipo)
     {
-        if (!Plugin.UsarPresencia.Value)
+        // Elsa no tiene presencia: tiene que estar cerca de los humanos para enfadarse (ver IraElsa).
+        if (!Plugin.UsarPresencia.Value || tipo == TipoMonstruo.Elsa)
         {
             Reiniciar();
             return;
@@ -178,13 +179,24 @@ internal static class Presencia
                 return true;
             }
 
+            case TipoMonstruo.Upscream:
+            {
+                EnemyUpscream c = enemigo.GetComponent<EnemyUpscream>();
+                if (c.currentState is not (EnemyUpscream.State.Idle or EnemyUpscream.State.Roam))
+                {
+                    return false;
+                }
+                c.UpdateState(EnemyUpscream.State.Idle);
+                return true;
+            }
+
             default:
                 return false;
         }
     }
 
     /// <summary>¿Hay algún humano vivo en la misma sala que el monstruo, o a pocos metros?</summary>
-    private static bool HayHumanoCerca(Enemy enemigo)
+    internal static bool HayHumanoCerca(Enemy enemigo)
     {
         Vector3 yo = enemigo.CenterTransform ? enemigo.CenterTransform.position : enemigo.transform.position;
         float radio = Plugin.PresenciaRadio.Value;

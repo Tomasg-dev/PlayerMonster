@@ -56,6 +56,24 @@ internal static class Sentidos
 		}
 	}
 
+	/// <summary>¿Hay algún humano lo bastante cerca para el grito del Upscream? (ver UpscreamPatch)</summary>
+	private static bool HayVictimaAlAlcance(Enemy enemy)
+	{
+		if (!enemy || !GameDirector.instance)
+		{
+			return false;
+		}
+		Vector3 origen = enemy.Rigidbody.transform.position;
+		foreach (PlayerAvatar player in GameDirector.instance.PlayerList)
+		{
+			if ((bool)player && !player.isDisabled && Vector3.Distance(origen, player.transform.position) < Parches.UpscreamPatch.AlcanceAtaque)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public static void Tick(TipoMonstruo tipo, Enemy enemy, EntradaMonstruo entrada)
 	{
 		_pedidoEn = Time.unscaledTime;
@@ -102,6 +120,25 @@ internal static class Sentidos
 		case TipoMonstruo.Beamer:
 			// Colores chillones de circo.
 			PostProcessing.Instance.SaturationOverride(60f, 4f, 2f, 0.2f, gameObject);
+			break;
+		case TipoMonstruo.Elsa:
+		{
+			// Pequeña: el mundo cálido de un cachorro. Grande: todo rojo, como sus ojos.
+			EnemyElsa elsa = enemy.GetComponent<EnemyElsa>();
+			if (elsa && elsa.IsBig())
+			{
+				PostProcessing.Instance.VignetteOverride(new Color(0.6f, 0f, 0f), 0.65f, 1f, 3f, 2f, 0.2f, gameObject);
+				PostProcessing.Instance.SaturationOverride(-30f, 4f, 2f, 0.2f, gameObject);
+			}
+			else
+			{
+				PostProcessing.Instance.SaturationOverride(25f, 4f, 2f, 0.2f, gameObject);
+			}
+			break;
+		}
+		case TipoMonstruo.Upscream:
+			// Cazador de emboscada: los bordes se tiñen de rojo cuando hay alguien a distancia de grito.
+			PostProcessing.Instance.VignetteOverride(new Color(0.45f, 0f, 0f), HayVictimaAlAlcance(enemy) ? 0.7f : 0.35f, 1f, 4f, 2f, 0.2f, gameObject);
 			break;
 		case TipoMonstruo.Bowtie:
 			if (!entrada.Atacar)

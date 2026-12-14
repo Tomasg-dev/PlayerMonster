@@ -69,13 +69,14 @@ Consecuencia para el cliente-monstruo: necesita un canal propio cliente -> host 
 |---|---|---|---|---|
 | `EnemyAnimal` | 450 | 2 | Corre por la sala empujando | El más simple; ideal como primera prueba |
 | `EnemyBowtie` | 568 | 2 | Grito que empuja (`Yell`) | Un solo ataque, usa HurtCollider |
-| `EnemyUpscream` | 656 | 3 | Agarra y lanza | Ataque dirigido a un jugador |
+| `EnemyUpscream` | 656 | 3 | Grito que inmoviliza y lanza (`AttackImpulse`) | Ataque dirigido a un jugador; el bloqueo de la víctima corre en su cliente |
 | `EnemyTumbler` | 784 | 4 | Salto rodando (`Tell` -> `Tumble`) | HurtCollider, ataque con "aviso" |
 | `EnemyRunner` | 894 | 2 | Cuerpo a cuerpo persiguiendo | HurtCollider; el arquetipo de "asesino" |
 | `EnemyRobe` | 906 | 6 | Cuerpo a cuerpo + mirar bajo muebles | Algo más de estados |
 | `EnemyHunter` | 1036 | 4 | Apuntar y disparar | Ataque a distancia, ciego |
 | `EnemyBeamer` | 852 | 4 | Rayo + melee | Dos ataques |
-| Evitar al principio | | | | `EnemySnatcher` (16122 líneas, 36 RPC), `EnemyOogly`, `EnemyHeartHugger`, `EnemyShadow`, `EnemyBirthdayBoy`, `EnemyTricycle`, `EnemyElsa`, y los de enjambre (`EnemyGnome`, `EnemyBang`, que dependen de un `...Director`) |
+| `EnemyElsa` | 1939 | 7 | Contacto en forma grande | Dos formas y 26 estados; el daño lo activa la animación de persecución (`hurtCollider`), no el código. Su enfado (`angryTimer`) se sincroniza con `OnPhotonSerializeView` |
+| Evitar al principio | | | | `EnemySnatcher` (16122 líneas, 36 RPC), `EnemyOogly`, `EnemyHeartHugger`, `EnemyShadow`, `EnemyBirthdayBoy`, `EnemyTricycle`, y los de enjambre (`EnemyGnome`, `EnemyBang`, que dependen de un `...Director`) |
 
 ## 6. Voz (para Palabra Prohibida)
 

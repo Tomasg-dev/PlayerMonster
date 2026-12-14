@@ -19,7 +19,9 @@ internal static class Autoridad
 		[TipoMonstruo.Tick] = typeof(EnemyTick),
 		[TipoMonstruo.Robe] = typeof(EnemyRobe),
 		[TipoMonstruo.SlowWalker] = typeof(EnemySlowWalker),
-		[TipoMonstruo.Beamer] = typeof(EnemyBeamer)
+		[TipoMonstruo.Beamer] = typeof(EnemyBeamer),
+		[TipoMonstruo.Upscream] = typeof(EnemyUpscream),
+		[TipoMonstruo.Elsa] = typeof(EnemyElsa)
 	};
 
 	private const float CaducidadEntrada = 0.5f;
@@ -211,6 +213,7 @@ internal static class Autoridad
 		ProteccionObjetos.Activar(enemy);
 		Furia.Reiniciar();
 		Presencia.Reiniciar();
+		IraElsa.Reiniciar();
 		AjustarVida(enemy);
 		Plugin.Log.LogInfo("Autoridad: el piloto controla a '" + enemy.EnemyParent.enemyName + "' (" + (flag ? "recién creado" : "ya estaba en el nivel") + ").");
 		PublicarEstado();
@@ -393,7 +396,8 @@ internal static class Autoridad
 			Serie = _serie,
 			Furia = Furia.Nivel,
 			Agotado = Furia.Agotado,
-			Presencia = Presencia.Nivel,
+			// Elsa no tiene presencia: en ese hueco viaja su barra de ira (ver IraElsa y Hud).
+			Presencia = (TipoActual == TipoMonstruo.Elsa) ? IraElsa.Nivel : Presencia.Nivel,
 			Retirada = (Actual != null && Presencia.EnRetirada),
 			UltimaPosicion = _ultimaPosicion
 		};

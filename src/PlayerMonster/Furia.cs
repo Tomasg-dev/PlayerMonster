@@ -17,6 +17,9 @@ internal static class Furia
 
 	private static float _agotadoHasta;
 
+	/// <summary>Un ataque está gastando la barra poco a poco (ver Gastar): mientras dure, no se recarga.</summary>
+	private static bool _gastando;
+
 	public static float Nivel { get; private set; } = 1f;
 
 	public static bool Agotado => Time.time < _agotadoHasta;
@@ -36,6 +39,8 @@ internal static class Furia
 			TipoMonstruo.Robe => new Ajuste(continuo: false, 0f, 5f, 0f), 
 			TipoMonstruo.SlowWalker => new Ajuste(continuo: false, 0f, 8f, 0f), 
 			TipoMonstruo.Beamer => new Ajuste(continuo: false, 0f, 7f, 0f), 
+			TipoMonstruo.Upscream => new Ajuste(continuo: false, 0f, 8f, 0f), 
+			TipoMonstruo.Elsa => new Ajuste(continuo: false, 0f, 1f, 0f), // recarga del ladrido
 			_ => new Ajuste(continuo: true, 3f, 5f, 2.5f), 
 		};
 	}
@@ -44,6 +49,7 @@ internal static class Furia
 	{
 		Nivel = 1f;
 		_agotadoHasta = 0f;
+		_gastando = false;
 		_pausaHasta = 0f;
 	}
 
@@ -62,6 +68,17 @@ internal static class Furia
 	public static void FinDeSecuencia()
 	{
 		Nivel = 0f;
+		_gastando = false;
+	}
+
+	/// <summary>
+	/// Para ataques largos de un solo uso (el grito del Bowtie): la barra baja mientras dura el ataque
+	/// en vez de quedarse llena hasta el final. No cambia el coste: FinDeSecuencia la deja igualmente a 0.
+	/// </summary>
+	public static void Gastar(float nivel)
+	{
+		_gastando = true;
+		Nivel = Mathf.Clamp01(Mathf.Min(Nivel, nivel));
 	}
 
 	public static void Filtrar(ref EntradaMonstruo entrada, TipoMonstruo tipo)
@@ -79,7 +96,10 @@ internal static class Furia
 		}
 		if (!ajuste.Continuo)
 		{
-			Nivel = Mathf.MoveTowards(Nivel, 1f, deltaTime / ajuste.SegundosDeRecarga);
+			if (!_gastando)
+			{
+				Nivel = Mathf.MoveTowards(Nivel, 1f, deltaTime / ajuste.SegundosDeRecarga);
+			}
 		}
 		else if (Agotado)
 		{

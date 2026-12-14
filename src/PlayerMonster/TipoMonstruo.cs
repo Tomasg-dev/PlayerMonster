@@ -10,5 +10,7 @@ public enum TipoMonstruo
 	Tick,
 	Robe,
 	SlowWalker,
-	Beamer
+	Beamer,
+	Upscream,
+	Elsa
 }

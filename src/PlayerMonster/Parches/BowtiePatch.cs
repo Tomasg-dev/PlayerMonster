@@ -8,6 +8,11 @@ internal static class BowtiePatch
 {
 	private const float MultiplicadorCorrer = 1.6f;
 
+	// Duraciones originales de StatePlayerNotice y StateYell: entre las dos, la barra de furia se vacía entera.
+	private const float DuracionAviso = 1f;
+
+	private const float DuracionGrito = 5f;
+
 	private static bool _enAtaque;
 
 	[HarmonyPrefix]
@@ -48,6 +53,7 @@ internal static class BowtiePatch
 		case EnemyBowtie.State.PlayerNotice:
 			_enAtaque = true;
 			__instance.StatePlayerNotice();
+			Furia.Gastar((__instance.stateTimer + DuracionGrito) / (DuracionAviso + DuracionGrito));
 			break;
 		case EnemyBowtie.State.Yell:
 			if (!entrada.Atacar && !__instance.stateImpulse && __instance.stateTimer < 4f)
@@ -55,10 +61,10 @@ internal static class BowtiePatch
 				__instance.stateTimer = 0f;
 			}
 			__instance.StateYell();
+			Furia.Gastar(__instance.stateTimer / (DuracionAviso + DuracionGrito));
 			break;
-		case EnemyBowtie.State.YellEnd:
-			__instance.StateYellEnd();
-			break;
+		// YellEnd (1 s de recuperación sin moverse) no se ejecuta: al acabar el grito el piloto
+		// recupera el control enseguida y puede salir corriendo. Cae en el caso por defecto.
 		case EnemyBowtie.State.Stun:
 			__instance.StateStun();
 			break;
@@ -93,7 +99,7 @@ internal static class BowtiePatch
 		navMeshAgent.SetDestination(enemy.transform.position + entrada.Direccion * 3f);
 		if (entrada.Correr)
 		{
-			navMeshAgent.OverrideAgent(navMeshAgent.DefaultSpeed * 1.6f, navMeshAgent.DefaultAcceleration, 0.2f);
+			navMeshAgent.OverrideAgent(navMeshAgent.DefaultSpeed * MultiplicadorCorrer, navMeshAgent.DefaultAcceleration, 0.2f);
 		}
 		bowtie.UpdateState(EnemyBowtie.State.Roam);
 	}

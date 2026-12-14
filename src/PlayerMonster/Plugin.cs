@@ -15,7 +15,7 @@ public class Plugin : BaseUnityPlugin
 
 	public const string Nombre = "PlayerMonster";
 
-	public const string Version = "1.1.0";
+	public const string Version = "1.2.0";
 
 	internal static Plugin Instancia;
 

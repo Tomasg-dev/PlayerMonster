@@ -55,6 +55,8 @@ Hay tres plantillas, según el tipo de ataque:
 | `RunnerPatch` | Mantener el botón | Animal, Reaper |
 | `TumblerPatch` | Secuencia con aviso y recuperación | Chef, Bowtie, Huntsman, Robe, Trudge, Clown |
 | `TickPatch` | Necesita una víctima concreta | Garrapata |
+| `UpscreamPatch` | Víctima concreta, con el `Update` original en marcha (solo se sustituyen los métodos de estado) | Upscream |
+| `ElsaPatch` | Dos formas: la pequeña ladra y carga la ira; la grande persigue y daña por contacto | Elsa |
 
 ## Mecánicas, un archivo cada una
 
@@ -64,7 +66,8 @@ Hay tres plantillas, según el tipo de ataque:
 | `Rotacion.cs` | Anfitrión | Sortea al piloto entre quienes tienen la misma versión del mod |
 | `Final.cs` | Anfitrión y todos | Detecta que el equipo ha caído y muestra a todos el aviso de victoria del monstruo |
 | `Furia.cs` | Anfitrión | Barra que limita el ataque; pausa tras acertar |
-| `Presencia.cs` | Anfitrión | Barra que obliga a retirarse; durante la retirada corre la IA original |
+| `Presencia.cs` | Anfitrión | Barra que obliga a retirarse; durante la retirada corre la IA original. Elsa no la usa |
+| `IraElsa.cs` | Anfitrión | Barra de ira de Elsa: sube al ladrar cerca de humanos, baja con caricias, se gasta en forma grande. Viaja al piloto en el hueco de la presencia |
 | `ProteccionObjetos.cs` | Anfitrión | El monstruo no rompe objetos de valor |
 | `Seleccion.cs` | Ambos | Qué monstruos se pueden elegir (anfitrión) y el panel (piloto) |
 | `Sentidos.cs` | Piloto | Cómo ve el mundo cada monstruo |

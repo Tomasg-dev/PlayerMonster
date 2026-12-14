@@ -28,6 +28,10 @@ internal static class Hud
 
 	private static readonly Color ColorAgotado = new Color(0.35f, 0.35f, 0.35f);
 
+	private static readonly Color ColorIra = new Color(0.75f, 0.1f, 0.45f);
+
+	private static readonly Color ColorIraLlena = new Color(1f, 0.15f, 0.15f);
+
 	public static void Tick()
 	{
 		Enemy enemigo = Piloto.Enemigo;
@@ -58,10 +62,23 @@ internal static class Hud
 		}
 		rellenoImagen.color = color;
 		// Barra de presencia: se llena mientras estás junto a los jugadores. A partir del 75 % avisa.
+		// Para Elsa, esa misma barra es la de ira (ver IraElsa).
 		_presencia.anchorMax = new Vector2(Mathf.Clamp01(estado.Presencia), 1f);
-		bool alta = estado.Presencia >= 0.75f || estado.Retirada;
-		_presenciaImagen.color = (alta ? ColorPresenciaAlta : ColorPresencia);
-		string aviso = (estado.Retirada ? ("   <color=#FF6030>" + Idioma.T("RETIRADA", "RETREAT") + "</color>") : (alta ? ("   <color=#FF6030>" + Idioma.T("¡MUÉVETE!", "MOVE ON!") + "</color>") : ""));
+		string aviso;
+		if (estado.Tipo == TipoMonstruo.Elsa)
+		{
+			bool llena = estado.Presencia >= 1f;
+			_presenciaImagen.color = (llena ? ColorIraLlena : ColorIra);
+			aviso = llena
+				? ("   <color=#FF3030>" + Idioma.T("¡TRANSFÓRMATE!", "TRANSFORM!") + "</color>")
+				: ("   <color=#C040A0>" + Idioma.T("IRA: LADRA CERCA", "ANGER: BARK NEARBY") + "</color>");
+		}
+		else
+		{
+			bool alta = estado.Presencia >= 0.75f || estado.Retirada;
+			_presenciaImagen.color = (alta ? ColorPresenciaAlta : ColorPresencia);
+			aviso = (estado.Retirada ? ("   <color=#FF6030>" + Idioma.T("RETIRADA", "RETREAT") + "</color>") : (alta ? ("   <color=#FF6030>" + Idioma.T("¡MUÉVETE!", "MOVE ON!") + "</color>") : ""));
+		}
 		if (estado.VidaMaxima > 0)
 		{
 			_vida.text = $"{Idioma.T("VIDA", "HP")} {estado.Vida} / {estado.VidaMaxima}{aviso}";

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 — Upscream and Elsa
+
+- New playable monsters: **Upscream** and **Elsa** (11 in total).
+- Upscream: get within arm's reach of a player and click to scream in their face. Like in the game, the victim is frozen looking at you and then thrown through the air.
+- Its senses: the edges of the screen turn red when a player is close enough to scream at.
+- Elsa: starts as a harmless puppy. Clicking barks, and every bark with a human in the same room (or very close) fills her **anger bar**, which replaces the presence bar for her. Far from humans, barking does nothing.
+- Elsa: with the anger bar full, click to transform into her big form (if there is room). Big Elsa chases and hurts on contact; the anger drains over 15 s and she turns small again. Stunning her while big turns her small at once.
+- Elsa: in her small form she can squeeze under beds, tables and other furniture, the same way the game's Elsa crawls after hiding players.
+- Elsa, for humans: **pet her** (grab her) to calm her down: each pet takes a quarter off the bar. Her eyes glow redder, her head shakes and her barks get deeper as she gets angrier.
+- Bowtie: you can move and run again as soon as the yell ends (no more one-second recovery).
+- Bowtie: the rage bar now drains during the yell instead of staying full until the end.
+- Checked against the game update of early December: no changes needed for the other monsters.
+- All players need the same version: 1.2.0 does not mix with older versions.
+
 ## 1.1.0 — three new monsters
 
 - New playable monsters: **Robe**, **Trudge** and **Clown** (9 in total).
